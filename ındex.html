@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVIA CONNECT — Heydər Əliyev Beynəlxalq Aeroportu</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-2: #12315c;
+      --sky: #2b8cbe;
+      --sky-light: #e8f4fc;
+      --bg: #f4f8fb;
+      --card: #ffffff;
+      --text: #102033;
+      --muted: #586c82;
+      --border: #d7e4ef;
+      --ok: #0f766e;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .demo-bar {
+      background: var(--navy);
+      color: #cfe8fa;
+      font-size: 13px;
+      padding: 8px 16px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 18px rgba(11,31,58,0.18);
+    }
+    .nav-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.4px;
+    }
+    .brand span.badge {
+      font-size: 11px;
+      background: var(--sky);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    nav button {
+      background: rgba(255,255,255,0.08);
+      color: #e6f2fb;
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    nav button.active, nav button:hover {
+      background: var(--sky);
+      border-color: var(--sky);
+      color: #fff;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 4px;
+      background: rgba(255,255,255,0.1);
+      padding: 3px;
+      border-radius: 8px;
+    }
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      color: #dcecf8;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .lang-switch button.active {
+      background: #fff;
+      color: var(--navy);
+    }
+    .hero {
+      background: linear-gradient(160deg, var(--navy) 0%, #17437a 70%, var(--sky) 100%);
+      color: #fff;
+      padding: 46px 20px;
+    }
+    .hero-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .hero h1 { font-size: clamp(26px, 4vw, 40px); margin-bottom: 10px; }
+    .hero p { max-width: 760px; color: #dceefa; font-size: 16px; }
+    .container {
+      max-width: 1160px;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(11,31,58,0.04);
+    }
+    .card h3 { color: var(--navy); margin-bottom: 10px; font-size: 18px; }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--sky-light);
+      color: var(--navy-2);
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: var(--sky-light); color: var(--navy); }
+    .btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn.sky { background: var(--sky); }
+    .btn:hover { opacity: 0.92; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-top: 10px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 4px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .qr-box {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px dashed var(--sky);
+      border-radius: 10px;
+      background: var(--sky-light);
+      display: none;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #fef3c7;
+      color: var(--warn);
+    }
+    .status-pill.done { background: #ccfbf1; color: var(--ok); }
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" id="demoBar">
+    DEMO PROTOTİP — Real aviaşirkət, bilet və ödəniş sistemlərinə qoşulmayıb. Nümunə məlumatlar göstərilir.
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <span>AVIA CONNECT</span>
+        <span class="badge">GYD · DEMO</span>
+      </div>
+      <nav id="mainNav">
+        <button data-tab="compare" class="active" data-i18n="nav_compare">Müqayisə</button>
+        <button data-tab="offers" data-i18n="nav_offers">Endirimlər & QR</button>
+        <button data-tab="outstation" data-i18n="nav_outstation">Outstation</button>
+        <button data-tab="disruptions" data-i18n="nav_disruptions">Pozuntular</button>
+        <button data-tab="admin" data-i18n="nav_admin">İdarəetmə</button>
+      </nav>
+      <div class="lang-switch">
+        <button data-lang="az" class="active">AZ</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 id="heroTitle">Vahid Aviasiya Xidmətləri və Sərnişin Dəstəyi Platforması</h1>
+      <p id="heroSub">
+        Heydər Əliyev Beynəlxalq Aeroportu (GYD) əsaslı ilkin prototip: aviaşirkətlərin müqayisəsi, steril zona endirimləri, xarici aeroportlarda müraciət dəstəyi və uçuş hüquqları.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="tab-compare" class="section active">
+      <div class="card">
+        <span class="tag">DEMO · GYD → IST</span>
+        <h3 id="cmpTitle">Aviaşirkətlərin Müqayisəsi (Bakı – İstanbul)</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Aviaşirkət</th>
+                <th>Bilet (Demo)</th>
+                <th>Baqaj</th>
+                <th>Bort xidməti</th>
+                <th>Duty Free / GYD</th>
+                <th>Gecikmə dəstəyi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Azerbaijan Airlines (AZAL)</strong></td>
+                <td>$185</td>
+                <td>23 kg + 10 kg</td>
+                <td>İsti yemək, Wi-Fi (seçilmiş)</td>
+                <td>10% seçilmiş vauçer</td>
+                <td>Hotel + yemək (demo)</td>
+              </tr>
+              <tr>
+                <td><strong>Turkish Airlines (THY)</strong></td>
+                <td>$210</td>
+                <td>30 kg + 8 kg</td>
+                <td>Tam servis, ekran</td>
+                <td>Lounge / Duty Free paket</td>
+                <td>Avtomatik rebooking (demo)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-offers" class="section">
+      <div class="grid">
+        <div class="card">
+          <span class="tag">GYD Steril Zona · Demo</span>
+          <h3>Partnyor Obyektlər</h3>
+          <p style="margin-top:8px;">• <strong>Baku Sky Bistro</strong> — 15% endirim (AZAL/THY demo)</p>
+          <p>• <strong>Duty Free Plaza GYD</strong> — 10% əlavə kupon</p>
+          <p>• <strong>Caspian Coffee Gate</strong> — Pulsuz espresso (gecikmədə demo)</p>
+        </div>
+        <div class="card">
+          <span class="tag">Demo QR Təsdiqi</span>
+          <h3>Bron Kodu ilə Elektron Vauçer</h3>
+          <label>PNR / Bron kodu</label>
+          <input id="pnrInput" value="AVIA-GYD-204" />
+          <label>Obyekt</label>
+          <select id="venueSelect">
+            <option>Baku Sky Bistro (15%)</option>
+            <option>Duty Free Plaza GYD (10%)</option>
+            <option>Caspian Coffee Gate (Demo)</option>
+          </select>
+          <button class="btn sky" style="margin-top:14px;" onclick="generateVoucher()">QR Vauçer Yarat (Demo)</button>
+          <div class="qr-box" id="qrBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-outstation" class="section">
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Outstation Support · Demo</span>
+          <h3>Xarici Aeroportda Müraciət Yarat</h3>
+          <form id="ticketForm">
+            <label>Bron kodu / Bilet</label>
+            <input id="tPnr" required placeholder="Məs: J2-8841" />
+            <label>Aeroport (IATA)</label>
+            <input id="tAirport" required placeholder="Məs: IST, DXB, FRA" />
+            <label>Problemin növü</label>
+            <select id="tType">
+              <option>Baqaj (Baggage)</option>
+              <option>Gecikmə (Delay)</option>
+              <option>Transfer / Bağlantı</option>
+              <option>Bilet (Ticketing)</option>
+            </select>
+            <label>Qısa qeyd</label>
+            <textarea id="tNote" rows="3" placeholder="Qısa təsvir yazın..."></textarea>
+            <button class="btn" style="margin-top:14px;" type="submit">Agentə Göndər (Demo)</button>
+          </form>
+        </div>
+        <div class="card">
+          <span class="tag">Canlı Demo Siyahı</span>
+          <h3>Müraciət Statusları</h3>
+          <div id="ticketList" style="margin-top:10px; display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-disruptions" class="section">
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Əməliyyat Məlumatı</span>
+          <h3>Gecikmə, Ləğv və Qapı Dəyişikliyi</h3>
+          <p style="margin-top:8px;">Uçuş pozuntusu zamanı sərnişin alternativ uçuş, qapı yenilənməsi və bildiriş barədə məlumatlandırılmalıdır.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Şəffaflıq</span>
+          <h3>Qanuni Öhdəlik vs Könüllü Xidmət</h3>
+          <p style="margin-top:8px;"><strong>Qanuni/standart:</strong> qidalanma, rabitə, yerləşdirmə (müddətdən asılı olaraq).</p>
+          <p style="margin-top:6px;"><strong>Könüllü:</strong> əlavə mil, lounge və ya kommersiya vauçeri.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-admin" class="section">
+      <div class="card">
+        <span class="tag">Agent & Airline Panel · Demo</span>
+        <h3>Müraciətlərin İdarə Olunması</h3>
+        <p style="margin-top:6px; color:var(--muted);">Aviaşirkət və yerüstü xidmət nümayəndələri üçün demo status dəyişdirmə paneli.</p>
+        <div id="adminList" style="margin-top:14px; display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    AVIA CONNECT · Demo Prototip · GitHub: denizrecebova2006-png/avia-connect
+  </footer>
+
+  <script>
+    const i18n = {
+      az: {
+        demo: "DEMO PROTOTİP — Real aviaşirkət, bilet və ödəniş sistemlərinə qoşulmayıb. Nümunə məlumatlar göstərilir.",
+        heroTitle: "Vahid Aviasiya Xidmətləri və Sərnişin Dəstəyi Platforması",
+        heroSub: "Heydər Əliyev Beynəlxalq Aeroportu (GYD) əsaslı ilkin prototip: aviaşirkətlərin müqayisəsi, steril zona endirimləri, xarici aeroportlarda müraciət dəstəyi və uçuş hüquqları.",
+        nav_compare: "Müqayisə", nav_offers: "Endirimlər & QR", nav_outstation: "Outstation", nav_disruptions: "Pozuntular", nav_admin: "İdarəetmə"
+      },
+      en: {
+        demo: "DEMO PROTOTYPE — Not connected to live airline, ticketing, or payment systems. Sample data shown.",
+        heroTitle: "Unified Aviation Services & Passenger Support Platform",
+        heroSub: "Initial prototype focused on Heydar Aliyev International Airport (GYD): airline comparison, terminal discounts, outstation support, and disruption rights.",
+        nav_compare: "Compare", nav_offers: "Offers & QR", nav_outstation: "Outstation", nav_disruptions: "Disruptions", nav_admin: "Admin"
+      },
+      ru: {
+        demo: "ДЕМО-ПРОТОТИП — Не подключен к реальным системам авиакомпаний, билетов и оплат. Показаны тестовые данные.",
+        heroTitle: "Единая платформа авиационных услуг и поддержки пассажиров",
+        heroSub: "Стартовый прототип для Международного аэропорта Гейдар Алиев (GYD): сравнение авиакомпаний, скидки, поддержка в аэропортах вылета/прилета и права пассажиров.",
+        nav_compare: "Сравнение", nav_offers: "Скидки и QR", nav_outstation: "Outstation", nav_disruptions: "Сбои", nav_admin: "Панель"
+      }
+    };
+
+    const tickets = [
+      { id: "REQ-101", pnr: "J2-4190", airport: "IST", type: "Baqaj (Baggage)", status: "Yönləndirilib" },
+      { id: "REQ-102", pnr: "TK-7721", airport: "FRA", type: "Gecikmə (Delay)", status: "Həll olundu" }
+    ];
+
+    function setLang(lang) {
+      document.querySelectorAll(".lang-switch button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      const d = i18n[lang];
+      document.getElementById("demoBar").textContent = d.demo;
+      document.getElementById("heroTitle").textContent = d.heroTitle;
+      document.getElementById("heroSub").textContent = d.heroSub;
+      document.querySelectorAll("#mainNav button").forEach(b => {
+        const key = b.dataset.i18n;
+        if (d[key]) b.textContent = d[key];
+      });
+    }
+
+    document.querySelectorAll(".lang-switch button").forEach(btn => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+
+    document.querySelectorAll("#mainNav button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#mainNav button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function generateVoucher() {
+      const pnr = document.getElementById("pnrInput").value.trim() || "DEMO-PNR";
+      const venue = document.getElementById("venueSelect").value;
+      const code = "QR-" + btoa(pnr).slice(0, 8).toUpperCase();
+      const box = document.getElementById("qrBox");
+      box.style.display = "block";
+      box.innerHTML = `<strong>Demo Vauçer Yaradıldı</strong><br>PNR: ${pnr} · Obyekt: ${venue}<br>Kod: <code>${code}</code>`;
+    }
+
+    function renderTickets() {
+      const tList = document.getElementById("ticketList");
+      const aList = document.getElementById("adminList");
+      tList.innerHTML = tickets.map(t => `
+        <div style="padding:10px;border:1px solid var(--border);border-radius:10px;">
+          <strong>${t.id}</strong> · ${t.airport} · ${t.type}
+          <div><span class="status-pill ${t.status === "Həll olundu" ? "done" : ""}">${t.status}</span></div>
+        </div>
+      `).join("");
+
+      aList.innerHTML = tickets.map((t, idx) => `
+        <div style="padding:12px;border:1px solid var(--border);border-radius:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <div><strong>${t.id}</strong> (${t.pnr}, ${t.airport}) — ${t.type}</div>
+          <select onchange="updateStatus(${idx}, this.value)" style="width:auto;">
+            <option ${t.status === "Yeni" ? "selected" : ""}>Yeni</option>
+            <option ${t.status === "Yönləndirilib" ? "selected" : ""}>Yönləndirilib</option>
+            <option ${t.status === "İcradadır" ? "selected" : ""}>İcradadır</option>
+            <option ${t.status === "Həll olundu" ? "selected" : ""}>Həll olundu</option>
+          </select>
+        </div>
+      `).join("");
+    }
+
+    function updateStatus(idx, val) {
+      tickets[idx].status = val;
+      renderTickets();
+    }
+
+    document.getElementById("ticketForm").addEventListener("submit", e => {
+      e.preventDefault();
+      tickets.unshift({
+        id: "REQ-" + Math.floor(200 + Math.random() * 799),
+        pnr: document.getElementById("tPnr").value.trim(),
+        airport: document.getElementById("tAirport").value.trim().toUpperCase(),
+        type: document.getElementById("tType").value,
+        status: "Yeni"
+      });
+      e.target.reset();
+      renderTickets();
+      alert("Demo müraciət əlavə edildi.");
+    });
+
+    renderTickets();
+  </script>
+</body>
+</html>
