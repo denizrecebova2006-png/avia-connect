@@ -5,10 +5,6 @@
       <stop offset=".58" stop-color="#6bb8ec"/>
       <stop offset="1" stop-color="#d8efff"/>
     </linearGradient>
-    <linearGradient id="wing" x1="628" y1="231" x2="1132" y2="565" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fff"/>
-      <stop offset="1" stop-color="#a8d7f6"/>
-    </linearGradient>
     <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 410 -780 0 1160 170)" gradientUnits="userSpaceOnUse">
       <stop stop-color="#fff" stop-opacity=".62"/>
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
@@ -16,9 +12,6 @@
     <pattern id="grid" width="70" height="70" patternUnits="userSpaceOnUse">
       <path d="M70 0H0v70" stroke="#fff" stroke-opacity=".16"/>
     </pattern>
-    <filter id="shadow" x="540" y="169" width="780" height="525" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur stdDeviation="17"/>
-    </filter>
   </defs>
   <path fill="url(#sky)" d="M0 0h1600v900H0z"/>
   <path fill="url(#glow)" d="M0 0h1600v900H0z"/>
@@ -28,12 +21,5 @@
     <path d="M1129 712c-26 0-43-16-43-38s18-39 40-39c9-32 37-54 72-54 38 0 66 25 71 59 10-10 22-15 37-15 27 0 48 20 50 46 26-7 54 7 54 34 0 24-18 40-45 40h-236z" opacity=".7"/>
   </g>
   <path d="M0 729c262-78 462-102 677-70 227 34 446 52 923-89v330H0V729z" fill="#d8efff" fill-opacity=".16"/>
-  <ellipse cx="942" cy="581" rx="283" ry="35" fill="#063974" fill-opacity=".22" filter="url(#shadow)"/>
-  <g fill="url(#wing)" stroke="#eff9ff" stroke-width="4" stroke-linejoin="round">
-    <path d="m585 468 347-69 244-183c24-18 56-23 84-13l18 7c9 4 11 15 3 22L1124 384l207-19 139-95c16-11 38-12 55-2l14 8c7 4 8 14 2 20l-128 107 102 20c31 6 55 31 57 62 2 27-19 50-46 51l-135 5-161 156c-17 16-43 20-63 9l-12-7c-9-5-11-17-5-25l94-128-194 14-137 151c-14 16-37 23-58 17l-15-4c-9-2-14-13-9-21l86-142-278 20c-37 3-69-24-72-61-3-31 18-59 49-66z"/>
-    <path d="m698 450 140-29 101 125-241-96z" fill="#58a8e3"/>
-    <path d="m1024 388 71-12 130-157-201 169z" fill="#58a8e3"/>
-    <path d="m1132 485 95-14 105 13-166 20-34-19z" fill="#77bdec"/>
-  </g>
   <path d="M317 805c293-107 613-136 966-87" stroke="#fff" stroke-opacity=".34" stroke-width="2" stroke-dasharray="10 14"/>
 </svg>

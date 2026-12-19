@@ -27,6 +27,9 @@ const translations = {
     topline: "Heydər Əliyev Beynəlxalq Aeroportu · Bakı, Azərbaycan", support_button: "Dəstək",
     hero_eyebrow: "SƏYAHƏTİNİZİN HƏR ADDIMINDA", hero_title: "Uçuşdan enişədək,<br><em>yanınızdayıq.</em>",
     hero_text: "Biletləri müqayisə edin, Heydər Əliyev Aeroportunu kəşf edin və səyahət zamanı dəstək alın.",
+    sound_off: "Səs bağlıdır", sound_on: "Səs açıqdır", sound_control: "Təyyarə səsini aç və ya söndür",
+    sound_help: "Səs yalnız düyməyə basdıqda başlayır; bu, sintez edilmiş demo effektidir.",
+    sound_unavailable: "Bu brauzer audio effektini dəstəkləmir.", sound_error: "Təyyarə səsini başlatmaq mümkün olmadı.",
     search_cta: "Uçuş axtar", about_cta: "Platforma haqqında", hero_caption: "HEYDƏR ƏLİYEV BEYNƏLXALQ AEROPORTU · GYD",
     demo_label: "Nümayiş prototipi · Demo məlumatlar", flight_kicker: "SƏYAHƏTƏ BAŞLAYIN", flight_title: "Uçuşunuzu tapın",
     flight_caption: "Bir neçə istiqamət üzrə demo təklifləri müqayisə edin.", round_trip: "Gediş-dönüş", one_way: "Bir istiqamət",
@@ -111,6 +114,9 @@ const translations = {
     topline: "Heydar Aliyev International Airport · Baku, Azerbaijan", support_button: "Support",
     hero_eyebrow: "WITH YOU AT EVERY STEP", hero_title: "From take-off to landing,<br><em>we're by your side.</em>",
     hero_text: "Compare flights, explore Heydar Aliyev Airport and find travel support in one place.",
+    sound_off: "Sound off", sound_on: "Sound on", sound_control: "Toggle aircraft sound",
+    sound_help: "Sound starts only when you press the button; this is a synthesized demo effect.",
+    sound_unavailable: "This browser does not support the audio effect.", sound_error: "Could not start the aircraft sound.",
     search_cta: "Find a flight", about_cta: "About the platform", hero_caption: "HEYDAR ALIYEV INTERNATIONAL AIRPORT · GYD",
     demo_label: "Demo prototype · Sample data", flight_kicker: "START YOUR JOURNEY", flight_title: "Find your flight",
     flight_caption: "Compare sample offers across a range of destinations.", round_trip: "Round trip", one_way: "One way",
@@ -195,6 +201,9 @@ const translations = {
     topline: "Международный аэропорт Гейдар Алиев · Баку, Азербайджан", support_button: "Поддержка",
     hero_eyebrow: "РЯДОМ НА КАЖДОМ ЭТАПЕ", hero_title: "От взлёта до посадки,<br><em>мы рядом.</em>",
     hero_text: "Сравнивайте рейсы, узнавайте об аэропорте Гейдар Алиев и получайте поддержку в поездке.",
+    sound_off: "Звук выключен", sound_on: "Звук включён", sound_control: "Включить или выключить звук самолёта",
+    sound_help: "Звук включается только кнопкой; это синтезированный демо-эффект.",
+    sound_unavailable: "Этот браузер не поддерживает аудиоэффект.", sound_error: "Не удалось запустить звук самолёта.",
     search_cta: "Найти рейс", about_cta: "О платформе", hero_caption: "МЕЖДУНАРОДНЫЙ АЭРОПОРТ ГЕЙДАР АЛИЕВ · GYD",
     demo_label: "Демо-прототип · Примерные данные", flight_kicker: "НАЧНИТЕ ПУТЕШЕСТВИЕ", flight_title: "Найдите рейс",
     flight_caption: "Сравните примерные предложения по разным направлениям.", round_trip: "Туда-обратно", one_way: "В одну сторону",
@@ -291,6 +300,9 @@ const tripRadios = flightForm.querySelectorAll('[name="trip"]');
 
 const hero = document.querySelector(".hero");
 const heroStage = document.querySelector(".hero-3d-stage");
+const heroAircraft = document.querySelector("#heroAircraft");
+const soundToggle = document.querySelector("#soundToggle");
+let aircraftAudioContext = null;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(pointer: fine)").matches;
 
@@ -301,12 +313,117 @@ if (!reducedMotion && finePointer) {
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
     heroStage.style.setProperty("--hero-rx", `${(-y * 2.5).toFixed(2)}deg`);
     heroStage.style.setProperty("--hero-ry", `${(x * 3.5).toFixed(2)}deg`);
+    heroAircraft.style.setProperty("--aircraft-rx", `${(y * -5).toFixed(2)}deg`);
+    heroAircraft.style.setProperty("--aircraft-ry", `${(-12 + x * 8).toFixed(2)}deg`);
   });
   hero.addEventListener("pointerleave", () => {
     heroStage.style.setProperty("--hero-rx", "0deg");
     heroStage.style.setProperty("--hero-ry", "0deg");
+    heroAircraft.style.setProperty("--aircraft-rx", "5deg");
+    heroAircraft.style.setProperty("--aircraft-ry", "-12deg");
   });
 }
+
+function updateAircraftSoundButton(isPlaying) {
+  const language = currentLanguage();
+  soundToggle.setAttribute("aria-pressed", String(isPlaying));
+  soundToggle.setAttribute("aria-label", translations[language].sound_control);
+  soundToggle.querySelector(".sound-icon").textContent = isPlaying ? "♫" : "♪";
+  soundToggle.querySelector(".sound-label").textContent = translations[language][isPlaying ? "sound_on" : "sound_off"];
+}
+
+async function startAircraftSound() {
+  const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextConstructor) {
+    showToast(translations[currentLanguage()].sound_unavailable);
+    return;
+  }
+
+  let context;
+  try {
+    context = new AudioContextConstructor();
+    await context.resume();
+    if (document.hidden) {
+      await context.close();
+      return;
+    }
+
+    const output = context.createGain();
+    output.gain.value = 0.16;
+    output.connect(context.destination);
+
+    const lowPass = context.createBiquadFilter();
+    lowPass.type = "lowpass";
+    lowPass.frequency.value = 230;
+    lowPass.Q.value = 0.7;
+    lowPass.connect(output);
+
+    const engine = context.createOscillator();
+    engine.type = "sawtooth";
+    engine.frequency.value = 48;
+    const engineVolume = context.createGain();
+    engineVolume.gain.value = 0.05;
+    engine.connect(engineVolume).connect(lowPass);
+
+    const rumble = context.createOscillator();
+    rumble.type = "sine";
+    rumble.frequency.value = 63;
+    const rumbleVolume = context.createGain();
+    rumbleVolume.gain.value = 0.07;
+    rumble.connect(rumbleVolume).connect(lowPass);
+
+    const noiseBuffer = context.createBuffer(1, context.sampleRate, context.sampleRate);
+    const noiseData = noiseBuffer.getChannelData(0);
+    for (let index = 0; index < noiseData.length; index += 1) {
+      noiseData[index] = Math.random() * 2 - 1;
+    }
+    const airflow = context.createBufferSource();
+    airflow.buffer = noiseBuffer;
+    airflow.loop = true;
+    const airflowFilter = context.createBiquadFilter();
+    airflowFilter.type = "lowpass";
+    airflowFilter.frequency.value = 320;
+    const airflowVolume = context.createGain();
+    airflowVolume.gain.value = 0.025;
+    airflow.connect(airflowFilter).connect(airflowVolume).connect(output);
+
+    engine.start();
+    rumble.start();
+    airflow.start();
+    aircraftAudioContext = context;
+    updateAircraftSoundButton(true);
+  } catch (error) {
+    if (context && context.state !== "closed") {
+      context.close().catch((closeError) => console.error("Could not close aircraft audio context", closeError));
+    }
+    console.error("Could not start aircraft sound", error);
+    showToast(translations[currentLanguage()].sound_error);
+  }
+}
+
+function stopAircraftSound() {
+  if (!aircraftAudioContext) return;
+  const context = aircraftAudioContext;
+  aircraftAudioContext = null;
+  updateAircraftSoundButton(false);
+  context.close().catch((error) => {
+    console.error("Could not stop aircraft sound", error);
+    showToast(translations[currentLanguage()].sound_error);
+  });
+}
+
+soundToggle.addEventListener("click", async () => {
+  soundToggle.disabled = true;
+  try {
+    if (aircraftAudioContext) stopAircraftSound();
+    else await startAircraftSound();
+  } finally {
+    soundToggle.disabled = false;
+  }
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopAircraftSound();
+});
 
 if (!reducedMotion) {
   const motionSections = [...document.querySelectorAll(".motion-section")];
@@ -336,6 +453,9 @@ if (!reducedMotion) {
     const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
     sky.style.setProperty("--plane-x", `${82 - progress * 96}vw`);
     sky.style.setProperty("--plane-y", `${14 + progress * 70}vh`);
+    const heroProgress = Math.min(1, Math.max(0, window.scrollY / Math.max(hero.offsetHeight, 1)));
+    heroAircraft.style.setProperty("--aircraft-scroll-y", `${heroProgress * -34}px`);
+    heroAircraft.style.setProperty("--aircraft-scroll-x", `${heroProgress * -12}px`);
     sky.style.setProperty("--cloud-one-y", `${window.scrollY * -0.035}px`);
     sky.style.setProperty("--cloud-two-y", `${window.scrollY * -0.065}px`);
     sky.style.setProperty("--cloud-three-y", `${window.scrollY * -0.025}px`);
@@ -416,6 +536,7 @@ function applyLanguage(code) {
   document.documentElement.lang = code;
   langButton.querySelector(".flag").textContent = code.toUpperCase();
   document.querySelectorAll("[data-i18n]").forEach((element) => translateElement(element, code));
+  updateAircraftSoundButton(Boolean(aircraftAudioContext));
   document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
     const value = translations[code][element.dataset.i18nPlaceholder];
     if (value) element.placeholder = value;

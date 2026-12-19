@@ -66,7 +66,9 @@
     <main>
       <section class="hero">
         <div class="hero-image" aria-hidden="true">
-          <img class="hero-photo" src="assets/aviation-sky.svg" alt="" fetchpriority="high" />
+          <div class="hero-aircraft-frame" id="heroAircraft">
+            <img class="hero-photo" src="assets/aircraft-landing.png" alt="" />
+          </div>
           <div class="hero-3d-stage">
             <div class="hero-grid-floor"></div>
             <div class="hero-route route-one"><i></i></div>
@@ -76,14 +78,6 @@
             <div class="hero-node node-three"></div>
           </div>
           <div class="hero-sun"></div><div class="hero-horizon"></div>
-          <svg class="hero-plane" viewBox="0 0 900 440" role="img" aria-label="Səmada uçan sərnişin təyyarəsinin təsviri">
-            <defs><linearGradient id="planePaint" x1="0" x2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8d7e8"/></linearGradient><filter id="planeShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="3" dy="13" stdDeviation="12" flood-color="#062340" flood-opacity=".28"/></filter></defs>
-            <g fill="url(#planePaint)" filter="url(#planeShadow)" transform="translate(40 14) rotate(-8 450 220)">
-              <path d="M55 226 378 190 527 80q27-20 53-12 16 6-1 24L470 179l202-23 118-74q20-13 34-4 9 7-5 20l-91 74 105 13q38 8 42 21t-37 18l-120 9-97 102q-15 17-28 11-12-5-2-22l51-86-193 25-94 95q-16 16-28 8-8-7 4-24l48-72-219 29q-26 3-37-12-8-14 32-21Z"/>
-              <path d="M196 211 75 174q-16-5-15-14 1-10 21-7l264 41Z" opacity=".8"/>
-              <path d="m606 176 77-59-49 61zm-43 52 51 9-46 51z" fill="#6eb5d4" opacity=".72"/>
-            </g>
-          </svg>
           <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
         </div>
         <div class="container hero-content">
@@ -91,7 +85,8 @@
             <span class="eyebrow"><i></i><span data-i18n="hero_eyebrow">SƏYAHƏTİNİZİN HƏR ADDIMINDA</span></span>
             <h1 data-i18n="hero_title">Uçuşdan enişədək,<br /><em>yanınızdayıq.</em></h1>
             <p data-i18n="hero_text">Biletləri müqayisə edin, Heydər Əliyev Aeroportunu kəşf edin və səyahət zamanı dəstək alın.</p>
-            <div class="hero-actions"><a class="button button-gold" href="#flights" data-i18n="search_cta">Uçuş axtar <span>↗</span></a><button class="button button-glass" type="button" data-panel="about" data-i18n="about_cta">Platforma haqqında</button></div>
+            <div class="hero-actions"><a class="button button-gold" href="#flights" data-i18n="search_cta">Uçuş axtar <span>↗</span></a><button class="button button-glass" type="button" data-panel="about" data-i18n="about_cta">Platforma haqqında</button><button class="button button-glass sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Toggle aircraft ambience" aria-describedby="aircraftSoundNote"><span class="sound-icon" aria-hidden="true">♪</span><span class="sound-label" data-i18n="sound_off">Səs bağlıdır</span></button></div>
+            <small class="sound-note" id="aircraftSoundNote" data-i18n="sound_help">Səs yalnız düyməyə basdıqda başlayır; bu, sintez edilmiş demo effektidir.</small>
           </div>
           <div class="hero-caption"><span class="caption-line"></span><span data-i18n="hero_caption">HEYDƏR ƏLİYEV BEYNƏLXALQ AEROPORTU · GYD</span></div>
         </div>
