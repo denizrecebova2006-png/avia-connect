@@ -291,7 +291,10 @@ const tripRadios = flightForm.querySelectorAll('[name="trip"]');
 
 const hero = document.querySelector(".hero");
 const heroStage = document.querySelector(".hero-3d-stage");
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.matchMedia("(pointer: fine)").matches) {
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+if (!reducedMotion && finePointer) {
   hero.addEventListener("pointermove", (event) => {
     const bounds = hero.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
@@ -303,6 +306,69 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.mat
     heroStage.style.setProperty("--hero-rx", "0deg");
     heroStage.style.setProperty("--hero-ry", "0deg");
   });
+}
+
+if (!reducedMotion) {
+  const motionSections = [...document.querySelectorAll(".motion-section")];
+  const motionCards = document.querySelectorAll(".directory-card, .news-card, .service-card, .info-tile, .result-card");
+  const sky = document.querySelector(".scroll-sky");
+  let scrollFrame = 0;
+
+  document.body.classList.add("scroll-motion-ready");
+
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
+    motionSections.forEach((section) => sectionObserver.observe(section));
+  } else {
+    motionSections.forEach((section) => section.classList.add("is-visible"));
+  }
+
+  const updateScrollMotion = () => {
+    scrollFrame = 0;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    sky.style.setProperty("--plane-x", `${82 - progress * 96}vw`);
+    sky.style.setProperty("--plane-y", `${14 + progress * 70}vh`);
+    sky.style.setProperty("--cloud-one-y", `${window.scrollY * -0.035}px`);
+    sky.style.setProperty("--cloud-two-y", `${window.scrollY * -0.065}px`);
+    sky.style.setProperty("--cloud-three-y", `${window.scrollY * -0.025}px`);
+
+    motionSections.forEach((section) => {
+      const bounds = section.getBoundingClientRect();
+      const distance = bounds.top + bounds.height / 2 - window.innerHeight / 2;
+      const offset = Math.max(-28, Math.min(28, distance * -0.025));
+      section.style.setProperty("--section-parallax-y", `${offset.toFixed(1)}px`);
+    });
+  };
+  const queueScrollMotion = () => {
+    if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollMotion);
+  };
+  window.addEventListener("scroll", queueScrollMotion, { passive: true });
+  window.addEventListener("resize", queueScrollMotion, { passive: true });
+  updateScrollMotion();
+
+  if (finePointer) {
+    motionCards.forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const bounds = card.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        card.style.setProperty("--card-rx", `${(-y * 4).toFixed(2)}deg`);
+        card.style.setProperty("--card-ry", `${(x * 5).toFixed(2)}deg`);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.removeProperty("--card-rx");
+        card.style.removeProperty("--card-ry");
+      });
+    });
+  }
 }
 
 menuToggle.addEventListener("click", () => {

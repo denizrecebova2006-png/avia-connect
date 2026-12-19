@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="610" y1="0" x2="610" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#45a4e7"/>
+      <stop offset=".72" stop-color="#d6edff"/>
+      <stop offset="1" stop-color="#f8fcff"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="520" y1="215" x2="860" y2="487" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7ac6f1"/>
+      <stop offset="1" stop-color="#155b9c"/>
+    </linearGradient>
+    <linearGradient id="building" x1="210" y1="230" x2="900" y2="488" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#b6d5e8"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v520H0z"/>
+  <circle cx="972" cy="115" r="68" fill="#fff" fill-opacity=".6"/>
+  <g fill="#fff" fill-opacity=".65">
+    <path d="M78 129c-23 0-38-14-38-33s16-34 36-34c8-28 32-46 61-46 32 0 56 21 60 50 8-8 19-13 31-13 23 0 40 17 42 39 22-6 45 7 45 29 0 20-15 34-38 34H78z"/>
+    <path d="M815 196c-18 0-30-11-30-26s13-27 29-27c6-22 26-37 49-37 26 0 45 17 48 40 7-6 15-10 25-10 19 0 33 14 34 32 18-5 37 6 37 24 0 16-12 27-31 27H815z" opacity=".75"/>
+  </g>
+  <path d="M0 369c173-28 334-20 493 6 195 32 426 26 707-24v169H0V369z" fill="#73a8cb" fill-opacity=".32"/>
+  <path d="m102 334 305-112 264 21 150 87-20 156H80l22-152z" fill="url(#building)" stroke="#fff" stroke-opacity=".78" stroke-width="4"/>
+  <path d="m404 222 299-55 261 107v212H404V222z" fill="#eaf7ff" stroke="#fff" stroke-width="4"/>
+  <path d="m419 252 278-50 237 95v171H419V252z" fill="url(#glass)"/>
+  <path d="M482 241v227m75-240v240m75-254v254m75-241v241m75-211v211m75-181v181" stroke="#e0f4ff" stroke-opacity=".78" stroke-width="9"/>
+  <path d="m0 467 1200-8v61H0v-53z" fill="#335e7d"/>
+  <path d="M0 486h1200" stroke="#a9ddff" stroke-width="4" stroke-dasharray="28 23"/>
+  <g fill="#fff" stroke="#d7efff" stroke-width="2">
+    <path d="m748 134 76-13 53-39q7-5 14-2l4 2q2 1 0 3l-43 38 44-5 31-20q5-3 9 0l3 2q2 1 0 3l-28 24 24 5q8 2 9 9 0 7-7 8l-34 2-36 37q-5 5-11 2l-3-2q-2-1 0-4l21-29-47 4-31 35q-4 4-9 2l-3-1q-2-1 0-4l19-32-66 5q-9 1-11-8-1-8 8-10z"/>
+  </g>
+</svg>

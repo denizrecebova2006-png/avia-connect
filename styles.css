@@ -393,6 +393,190 @@ a { color: inherit; text-decoration: none; }
   .fact-grid { grid-template-columns: 1fr; }
   .fact-grid > div { min-height: 63px; }
 }
+
+/* Sky-wide motion layer and gentle 3D depth for the full travel guide. */
+:root {
+  --gold: #8bcfff;
+  --sky: #8bcfff;
+  --ink: #12305a;
+  --muted: #587291;
+  --paper: #f0f7ff;
+}
+body {
+  background: linear-gradient(180deg, #f8fcff 0%, #edf6ff 45%, #f7fbff 100%);
+}
+.topline, .footer { position: relative; z-index: 1; }
+.topline a, .brand-name small b, .kicker, .tile-copy small, .procedure-list summary > span {
+  color: #77c4fa;
+}
+.brand-mark { width: 52px; height: 58px; flex: 0 0 auto; overflow: hidden; }
+.brand-mark img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.brand-name small b { color: #1777ca; }
+.brand-light .brand-mark { border-radius: 50%; background: rgba(255,255,255,.92); }
+.brand-light .brand-name small b { color: #9bd9ff; }
+.scroll-sky {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 900px;
+  contain: layout paint;
+}
+.scroll-cloud { position: absolute; width: clamp(110px, 17vw, 230px); opacity: .35; filter: drop-shadow(0 10px 12px rgba(32,111,182,.08)); }
+.scroll-cloud svg { width: 100%; overflow: visible; fill: #fff; stroke: #b6dcf8; stroke-width: 1.4; }
+.scroll-cloud-one { left: 7%; top: 16%; transform: translate3d(0,var(--cloud-one-y,0px),-80px) scale(.9); }
+.scroll-cloud-two { right: 3%; top: 48%; transform: translate3d(0,var(--cloud-two-y,0px),-150px) scale(.74); }
+.scroll-cloud-three { left: 18%; bottom: 3%; transform: translate3d(0,var(--cloud-three-y,0px),-210px) scale(.58); }
+.scroll-plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(38px, 5vw, 68px);
+  overflow: visible;
+  fill: #287fc4;
+  opacity: .38;
+  filter: drop-shadow(0 7px 8px rgba(25,82,141,.15));
+  transform: translate3d(var(--plane-x, 82vw), var(--plane-y, 14vh), 0) rotate(-13deg);
+  transform-origin: center;
+  transition: opacity .3s;
+}
+main { position: relative; z-index: 1; }
+.hero { background: linear-gradient(115deg,#061943 0%,#124c9c 55%,#5fb9ed 100%); }
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: .28;
+  mix-blend-mode: screen;
+  filter: saturate(.72) contrast(1.05);
+}
+.hero-image { background: linear-gradient(100deg,rgba(4,23,69,.65),rgba(4,40,104,.14) 76%),linear-gradient(180deg,transparent 50%,rgba(4,20,58,.42)); }
+.feature-photo-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(.8);
+}
+.feature-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,rgba(13,54,102,.05),rgba(10,44,92,.42));
+  pointer-events: none;
+}
+.feature-terminal, .feature-sky, .feature-plane { z-index: 1; }
+.feature-terminal { opacity: .72; }
+.feature-plane { color: #fff; }
+.motion-section {
+  position: relative;
+  background-position: center var(--section-parallax-y, 0px);
+  transition: background-position .12s linear;
+}
+.flight-section, .directory-section, .trust-strip, .airport-section, .services-section, .about-section {
+  background-color: rgba(255,255,255,.87);
+  backdrop-filter: blur(2px);
+}
+.news-strip { background: linear-gradient(180deg,rgba(240,248,255,.92),rgba(255,255,255,.88)); }
+.map-section { background: linear-gradient(180deg,rgba(234,245,255,.89),rgba(220,238,254,.91)); }
+.procedures-section { background: linear-gradient(180deg,rgba(239,247,255,.91),rgba(247,251,255,.94)); }
+.service-food, .service-shop, .service-help {
+  background: linear-gradient(140deg,#123f90,#2388d1);
+}
+.service-shop { color: #fff; }
+.service-shop p, .service-shop .service-number { color: rgba(255,255,255,.78); }
+.service-card, .directory-card, .news-card, .info-tile, .result-card, .airport-feature, .map-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+.service-card, .directory-card, .news-card, .info-tile, .result-card {
+  transition: transform .24s cubic-bezier(.2,.7,.2,1), box-shadow .24s, border-color .2s;
+}
+.scroll-motion-ready .motion-section > .container {
+  opacity: 1;
+  transform: none;
+}
+.scroll-motion-ready .motion-section.is-visible > .container {
+  opacity: 1;
+  animation: section-arrive .7s cubic-bezier(.2,.7,.2,1) both;
+}
+.scroll-motion-ready .motion-section.is-visible .news-card,
+.scroll-motion-ready .motion-section.is-visible .directory-card,
+.scroll-motion-ready .motion-section.is-visible .service-card,
+.scroll-motion-ready .motion-section.is-visible .info-tile {
+  animation: card-arrive .65s both;
+}
+.scroll-motion-ready .motion-section.is-visible .news-card:nth-child(2),
+.scroll-motion-ready .motion-section.is-visible .directory-card:nth-child(2),
+.scroll-motion-ready .motion-section.is-visible .service-card:nth-child(2),
+.scroll-motion-ready .motion-section.is-visible .info-tile:nth-child(2) { animation-delay: .08s; }
+.scroll-motion-ready .motion-section.is-visible .news-card:nth-child(3),
+.scroll-motion-ready .motion-section.is-visible .directory-card:nth-child(3),
+.scroll-motion-ready .motion-section.is-visible .service-card:nth-child(3),
+.scroll-motion-ready .motion-section.is-visible .info-tile:nth-child(3) { animation-delay: .16s; }
+@keyframes card-arrive {
+  from { opacity: .55; transform: perspective(900px) translateY(14px) rotateX(5deg); }
+  to { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0); }
+}
+@keyframes section-arrive {
+  from { transform: perspective(1400px) translate3d(0,22px,0) rotateX(1.2deg); }
+  to { transform: none; }
+}
+.text-logo {
+  min-height: 55px;
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  color: #164991;
+}
+.text-logo b { font-size: 15px; line-height: 1; }
+.text-logo small { color: #647d9a; font-size: 7px; letter-spacing: 1.1px; }
+.text-logo-red b { color: #a91f38; }
+.airline-mark { transition: color .18s, transform .18s; }
+.airline-mark:hover { color: #1765d1; transform: translateY(-2px); }
+.airline-mark small { font-size: 7px; }
+.directory-card { min-height: 275px; }
+.airport-feature { box-shadow: 0 18px 40px rgba(20,71,128,.09); }
+.map-card { transform: perspective(1100px) rotateX(.6deg); }
+.footer { background: linear-gradient(115deg,#06163b,#092a65 65%,#114b85); }
+.footer .brand-mark img { border-radius: 50%; }
+.footer .brand-name small { color: #bfd8f3; }
+.footer .brand-name small b { color: #9bd9ff; }
+.photo-source { position: absolute; z-index: 2; right: 10px; bottom: 8px; color: rgba(255,255,255,.85); font-size: 8px; text-shadow: 0 1px 5px #082c55; }
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover, .directory-card:hover, .news-card:hover, .info-tile:hover, .result-card:hover {
+    transform: perspective(900px) rotateX(var(--card-rx,0deg)) rotateY(var(--card-ry,0deg)) translateY(-4px);
+    box-shadow: 0 20px 38px rgba(14,71,131,.14);
+  }
+}
+@media (max-width: 790px) {
+  .scroll-cloud-one { left: -9%; }
+  .scroll-cloud-two { right: -14%; }
+  .scroll-motion-ready .motion-section.is-visible > .container { animation-name: section-arrive; }
+}
+@media (max-width: 560px) {
+  .brand-mark { width: 40px; height: 44px; }
+  .scroll-cloud { opacity: .24; }
+  .scroll-cloud-three { display: none; }
+  .directory-card { min-height: 255px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-sky { display: none; }
+  .scroll-motion-ready .motion-section > .container { opacity: 1; transform: none; animation: none; }
+  .scroll-motion-ready .motion-section.is-visible .news-card,
+  .scroll-motion-ready .motion-section.is-visible .directory-card,
+  .scroll-motion-ready .motion-section.is-visible .service-card,
+  .scroll-motion-ready .motion-section.is-visible .info-tile { animation: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }

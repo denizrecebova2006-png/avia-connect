@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#092b50" />
+    <meta name="theme-color" content="#0a2b63" />
     <meta name="description" content="Avia Connect by Sea — uçuş, hava limanı və sərnişin dəstəyi üçün demo platforma." />
     <title>Avia Connect by Sea</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%23092b50'/%3E%3Cpath d='M8 27 39 10 26 40l-5-11-13-2Z' fill='%23f8bd3b'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/png" href="assets/avia-connect-logo.png" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -19,7 +19,7 @@
     <header class="header" id="top">
       <div class="container nav-wrap">
         <a class="brand" href="#top" aria-label="Avia Connect by Sea">
-          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 27 40 8 26 41l-5-12-14-2Z"/><path d="m22 28 8-10-12 8z" class="brand-cut"/></svg></span>
+          <span class="brand-mark"><img src="assets/avia-connect-logo.png" alt="" /></span>
           <span class="brand-name">AVIA CONNECT <small>by <b>SEA</b></small></span>
         </a>
         <nav class="nav" aria-label="Əsas menyu">
@@ -56,9 +56,17 @@
       </div>
     </div>
 
+    <div class="scroll-sky" aria-hidden="true">
+      <div class="scroll-cloud scroll-cloud-one"><svg viewBox="0 0 240 90"><path d="M24 70c-16 0-23-9-23-21 0-12 10-22 23-22 5-15 18-24 34-24 19 0 33 12 37 29 5-5 12-8 20-8 15 0 27 11 28 25 14-4 30 4 30 19 0 13-9 22-25 22H24z"/></svg></div>
+      <div class="scroll-cloud scroll-cloud-two"><svg viewBox="0 0 240 90"><path d="M24 70c-16 0-23-9-23-21 0-12 10-22 23-22 5-15 18-24 34-24 19 0 33 12 37 29 5-5 12-8 20-8 15 0 27 11 28 25 14-4 30 4 30 19 0 13-9 22-25 22H24z"/></svg></div>
+      <div class="scroll-cloud scroll-cloud-three"><svg viewBox="0 0 240 90"><path d="M24 70c-16 0-23-9-23-21 0-12 10-22 23-22 5-15 18-24 34-24 19 0 33 12 37 29 5-5 12-8 20-8 15 0 27 11 28 25 14-4 30 4 30 19 0 13-9 22-25 22H24z"/></svg></div>
+      <svg class="scroll-plane" viewBox="0 0 100 100"><path d="M4 54 43 47 64 16q3-5 7-4 4 1 1 6L58 44l22-4 12-17q2-3 5-2 3 2 0 5L88 43l9 3q4 2-1 4l-16 4-17 20q-3 3-5 1-2-1 0-4l8-16-23 4-16 18q-3 3-5 1-1-2 1-5l8-13-24 4q-5 1-6-3-1-3 6-7z"/></svg>
+    </div>
+
     <main>
       <section class="hero">
         <div class="hero-image" aria-hidden="true">
+          <img class="hero-photo" src="assets/aviation-sky.svg" alt="" fetchpriority="high" />
           <div class="hero-3d-stage">
             <div class="hero-grid-floor"></div>
             <div class="hero-route route-one"><i></i></div>
@@ -90,7 +98,7 @@
         <div class="hero-status"><span class="live-dot"></span><span data-i18n="demo_label">Nümayiş prototipi · Demo məlumatlar</span></div>
       </section>
 
-      <section class="news-strip" aria-labelledby="newsTitle">
+      <section class="news-strip motion-section" aria-labelledby="newsTitle">
         <div class="container">
           <div class="news-heading">
             <div><span class="kicker" data-i18n="news_kicker">XƏBƏRLƏR VƏ FAYDALI MƏLUMAT</span><h2 id="newsTitle" data-i18n="news_title">Səyahət gündəliyi</h2></div>
@@ -106,7 +114,7 @@
         </div>
       </section>
 
-      <section class="flight-section" id="flights">
+      <section class="flight-section motion-section" id="flights">
         <div class="container">
           <div class="section-intro flight-intro">
             <div><span class="kicker" data-i18n="flight_kicker">SƏYAHƏTƏ BAŞLAYIN</span><h2 data-i18n="flight_title">Uçuşunuzu tapın</h2></div>
@@ -134,16 +142,16 @@
         </div>
       </section>
 
-      <section class="directory-section">
+      <section class="directory-section motion-section">
         <div class="container">
           <div class="section-intro">
             <div><span class="kicker" data-i18n="directory_kicker">AVİASİYA VƏ AEROPORT XİDMƏTLƏRİ</span><h2 data-i18n="directory_title">Bələdçilər və xidmət təminatçıları</h2></div>
             <span class="directory-note" data-i18n="directory_demo">Nümunə profillər · Rəsmi tərəfdaşlıq bildirişi deyil</span>
           </div>
           <div class="directory-grid">
-            <article class="directory-card"><div class="directory-logo azal-logo"><span>✦</span><b>AZAL</b><small>AZERBAIJAN AIRLINES</small></div><div><h3>AZAL · Azerbaijan Airlines</h3><p data-i18n="directory_azal">Uçuş, qeydiyyat və baqaj məlumatı üçün daşıyıcının rəsmi kanallarına keçin.</p></div><button type="button" data-panel="azal"><span data-i18n="details">ƏTRAFLI</span><b>↗</b></button></article>
-            <article class="directory-card"><div class="directory-logo turkish-logo"><span>◉</span><b>Türk Hava Yolları</b><small>TURKISH AIRLINES</small></div><div><h3>Türk Hava Yolları · Turkish Airlines</h3><p data-i18n="directory_turkish">Daşıyıcı məlumatı və rəsmi xidmətlər üçün şirkətin öz veb-saytından istifadə edin.</p></div><button type="button" data-panel="turkish"><span data-i18n="details">ƏTRAFLI</span><b>↗</b></button></article>
-            <article class="directory-card"><div class="directory-logo academy-logo"><span>✈</span><b>AZAL</b><small>AVIATION ACADEMY</small></div><div><h3 data-i18n="directory_academy_title">Aviasiya Akademiyası</h3><p data-i18n="directory_academy">Təlim proqramları və qəbul barədə məlumatı rəsmi təhsil kanallarından yoxlayın.</p></div><button type="button" data-panel="academy"><span data-i18n="details">ƏTRAFLI</span><b>↗</b></button></article>
+            <article class="directory-card"><div class="directory-logo text-logo"><b>AZAL</b><small>AZERBAIJAN AIRLINES</small></div><div><h3>AZAL · Azerbaijan Airlines</h3><p data-i18n="directory_azal">Uçuş, qeydiyyat və baqaj məlumatı üçün daşıyıcının rəsmi kanallarına keçin.</p></div><button type="button" data-panel="azal"><span data-i18n="details">ƏTRAFLI</span><b>↗</b></button></article>
+            <article class="directory-card"><div class="directory-logo text-logo text-logo-red"><b>Türk Hava Yolları</b><small>TURKISH AIRLINES</small></div><div><h3>Türk Hava Yolları · Turkish Airlines</h3><p data-i18n="directory_turkish">Daşıyıcı məlumatı və rəsmi xidmətlər üçün şirkətin öz veb-saytından istifadə edin.</p></div><button type="button" data-panel="turkish"><span data-i18n="details">ƏTRAFLI</span><b>↗</b></button></article>
+            <article class="directory-card"><div class="directory-logo text-logo"><b data-i18n="directory_academy_title">Aviasiya Akademiyası</b><small>AVIATION TRAINING</small></div><div><h3 data-i18n="directory_academy_title">Aviasiya Akademiyası</h3><p data-i18n="directory_academy">Təlim proqramları və qəbul barədə məlumatı rəsmi təhsil kanallarından yoxlayın.</p></div><button type="button" data-panel="academy"><span data-i18n="details">ƏTRAFLI</span><b>↗</b></button></article>
             <article class="directory-card"><div class="directory-logo food-logo"><span>✧</span><b data-i18n="food_title">Qida və içki</b><small>TERMINAL SERVICES</small></div><div><h3 data-i18n="directory_food_title">Restoranlar və kafelər</h3><p data-i18n="directory_food">Terminaldakı yemək seçimləri, iş saatı və yerləri üzrə ayrıca məlumat pəncərəsini açın.</p></div><button type="button" data-panel="food"><span data-i18n="explore">Araşdırın</span><b>↗</b></button></article>
           </div>
           <div class="aviation-stats">
@@ -155,18 +163,18 @@
         </div>
       </section>
 
-      <section class="trust-strip">
+      <section class="trust-strip motion-section">
         <div class="container trust-inner">
           <div class="brand-pair">
-            <div class="airline-mark azal-mark"><span class="airline-emblem">✦</span><span><b>AZAL</b><small>AZERBAIJAN AIRLINES</small></span></div>
+            <a class="airline-mark" href="https://www.azal.az/" target="_blank" rel="noopener noreferrer"><span><b>AZAL</b><small>AZERBAIJAN AIRLINES</small></span></a>
             <span class="brand-separator"></span>
-            <div class="airline-mark thy-mark"><span class="thy-emblem">◉</span><span><b>Türk Hava Yolları</b><small>TURKISH AIRLINES</small></span></div>
+            <a class="airline-mark" href="https://www.turkishairlines.com/" target="_blank" rel="noopener noreferrer"><span><b>Türk Hava Yolları</b><small>TURKISH AIRLINES</small></span></a>
           </div>
           <p data-i18n="airline_note">Aviaşirkət adları və nümunə təkliflər nümayiş məqsədlidir; tərəfdaşlıq və ya rəsmi əlaqə təsdiqi deyil.</p>
         </div>
       </section>
 
-      <section class="section airport-section" id="airport">
+      <section class="section airport-section motion-section" id="airport">
         <div class="container">
           <div class="section-intro">
             <div><span class="kicker" data-i18n="airport_kicker">BAKINI KƏŞF EDİN</span><h2 data-i18n="airport_title">Hava limanından başlayır</h2></div>
@@ -174,7 +182,7 @@
           </div>
           <div class="airport-grid">
             <article class="airport-feature">
-              <div class="feature-photo"><div class="feature-sky"></div><div class="feature-terminal"><span class="terminal-sign">GYD · BAKU</span><div class="terminal-glass"></div></div><div class="feature-plane">✈</div></div>
+              <div class="feature-photo"><img class="feature-photo-image" src="assets/airport-terminal.svg" alt="" loading="lazy" /><span class="photo-source">İllüstrativ təsvir · rəsmi aeroport fotosu deyil</span></div>
               <div class="feature-copy"><span class="kicker" data-i18n="airport_feature_kicker">HEYDƏR ƏLİYEV BEYNƏLXALQ AEROPORTU</span><h3 data-i18n="airport_feature_title">Şəhərin hava qapısı</h3><p data-i18n="airport_feature_text">Terminal, nəqliyyat, xidmətlər və sərnişin üçün vacib məkanları bir baxışda araşdırın.</p><button class="text-button" type="button" data-panel="airport" data-i18n="explore_airport">Aeroportu araşdırın <span>→</span></button></div>
             </article>
             <div class="airport-side">
@@ -186,7 +194,7 @@
         </div>
       </section>
 
-      <section class="map-section">
+      <section class="map-section motion-section">
         <div class="container">
           <div class="section-intro">
             <div><span class="kicker" data-i18n="map_kicker">AEROPORTUN YERLƏŞMƏSİ</span><h2 data-i18n="map_title">Xəritədə tapın</h2></div>
@@ -200,7 +208,7 @@
         </div>
       </section>
 
-      <section class="section services-section" id="services">
+      <section class="section services-section motion-section" id="services">
         <div class="container">
           <div class="section-intro">
             <div><span class="kicker" data-i18n="services_kicker">SƏYAHƏTİ DAHA RAHAT EDİN</span><h2 data-i18n="services_title">Aeroport xidmətləri</h2></div>
@@ -214,7 +222,7 @@
         </div>
       </section>
 
-      <section class="procedures-section" id="procedures">
+      <section class="procedures-section motion-section" id="procedures">
         <div class="container procedures-layout">
           <div class="procedures-intro"><span class="kicker" data-i18n="procedure_kicker">SƏYAHƏT ÜZRƏ BƏLƏDÇİ</span><h2 data-i18n="procedure_title">Vacib prosedurlar bir yerdə</h2><p data-i18n="procedure_intro">Aşağıdakı məlumatlar ümumi bələdçidir. Bilet, baqaj norması və hüquqi şərtlər aviaşirkətə, marşruta və qüvvədə olan qaydalara görə dəyişə bilər.</p><a class="button button-dark" href="https://www.azal.az/" target="_blank" rel="noopener noreferrer"><span data-i18n="check_official">Rəsmi məlumatı yoxlayın</span><b>↗</b></a><a class="download-link" href="#" id="downloadRights"><span class="pdf-icon">PDF</span><span><b data-i18n="download_rights">Sərnişin hüquqları bələdçisi</b><small data-i18n="download_note">Demo xülasəni PDF kimi endirin</small></span><span class="download-arrow">↓</span></a></div>
           <div class="procedure-list">
@@ -227,11 +235,11 @@
         </div>
       </section>
 
-      <section class="support-band" id="support">
+      <section class="support-band motion-section" id="support">
         <div class="container support-band-inner"><div><span class="kicker" data-i18n="support_kicker">SİZƏ KÖMƏK ETMƏYƏ HAZIRIQ</span><h2 data-i18n="support_title">Səyahət zamanı problem yarandı?</h2><p data-i18n="support_text">Demo müraciət yaradın və prosesin necə işlədiyini görün. Müraciət real aviaşirkətə göndərilmir.</p></div><button class="button button-gold" type="button" data-open-support><span data-i18n="create_request">Müraciət yarat</span><b>↗</b></button></div>
       </section>
 
-      <section class="section about-section">
+      <section class="section about-section motion-section">
         <div class="container about-grid">
           <div><span class="kicker" data-i18n="story_kicker">LAYİHƏNİN MAHİYYƏTİ</span><h2 data-i18n="story_title">Məlumatdan inama,<br />səyahətdən təcrübəyə.</h2></div>
           <div><p data-i18n="story_text">Avia Connect by Sea sərnişinlərə uçuş müqayisəsi, hava limanı xidmətləri və səyahət zamanı dəstək məlumatlarını bir interfeysdə təqdim edən nümayiş prototipidir. Məqsəd funksiyaları rahat sınaqdan keçirmək və gələcək inteqrasiyaları planlaşdırmaqdır.</p><button class="inline-link" type="button" data-panel="about"><span data-i18n="about_more">Proqram haqqında ətraflı</span><b>↗</b></button></div>
@@ -241,7 +249,7 @@
 
     <footer class="footer">
       <div class="container footer-grid">
-        <div><a class="brand brand-light" href="#top"><span class="brand-mark"><svg viewBox="0 0 48 48"><path d="M7 27 40 8 26 41l-5-12-14-2Z"/><path d="m22 28 8-10-12 8z" class="brand-cut"/></svg></span><span class="brand-name">AVIA CONNECT <small>by <b>SEA</b></small></span></a><p data-i18n="footer_text">Səyahətiniz üçün vahid demo platforma.</p></div>
+        <div><a class="brand brand-light" href="#top"><span class="brand-mark"><img src="assets/avia-connect-logo.png" alt="" /></span><span class="brand-name">AVIA CONNECT <small>by <b>SEA</b></small></span></a><p data-i18n="footer_text">Səyahətiniz üçün vahid demo platforma.</p></div>
         <div class="footer-column"><b data-i18n="footer_explore">Kəşf edin</b><div class="footer-links"><a href="#flights" data-i18n="nav_flights">Uçuşlar</a><button type="button" data-panel="services" data-i18n="nav_services">Xidmətlər</button><button type="button" data-panel="airport" data-i18n="nav_airport">Hava limanı</button><button type="button" data-panel="procedures" data-i18n="nav_procedures">Prosedurlar</button></div></div>
         <div class="footer-column"><b data-i18n="footer_information">Məlumat</b><div class="footer-links"><button type="button" data-panel="history" data-i18n="history_title">Tarix və inkişaf</button><button type="button" data-panel="academy" data-i18n="nav_training">Təlim</button><button type="button" data-panel="about" data-i18n="nav_about">Proqram haqqında</button><a href="https://www.azal.az/" target="_blank" rel="noopener noreferrer" data-i18n="official_azal">AZAL rəsmi saytı ↗</a></div></div>
         <div class="footer-column footer-connect"><b data-i18n="footer_connect">Əlaqə və əlçatanlıq</b><p data-i18n="footer_social_note">Sosial keçidlər bu nümayiş prototipində qoşulmayıb.</p><div class="social-row" aria-label="Sosial şəbəkələr"><button type="button" data-demo-social aria-label="Facebook">f</button><button type="button" data-demo-social aria-label="Instagram">◎</button><button type="button" data-demo-social aria-label="LinkedIn">in</button><button type="button" data-demo-social aria-label="YouTube">▶</button></div><button class="contrast-toggle" id="contrastToggle" type="button" aria-pressed="false"><span>◐</span><span data-i18n="contrast">Yüksək kontrast</span></button></div>
@@ -264,7 +272,7 @@
     <template id="panel-turkish"><span class="kicker">TÜRK HAVA YOLLARI · TURKISH AIRLINES</span><h2 data-i18n="turkish_panel_title">Türk Hava Yolları</h2><p data-i18n="turkish_panel_text">Bu prototipdə Turkish Airlines yalnız aviaşirkət müqayisəsi üçün adlandırılıb. Rəsmi tərəfdaşlıq, canlı cədvəl, qiymət və bron inteqrasiyası nəzərdə tutulmur.</p><div class="detail-note"><b data-i18n="official_check">Rəsmi məlumat</b><p data-i18n="turkish_panel_note">Rezervasiya və baqaj şərtlərini daşıyıcının rəsmi saytında təsdiqləyin.</p></div><a class="button button-dark" href="https://www.turkishairlines.com/" target="_blank" rel="noopener noreferrer">Turkish Airlines ↗</a></template>
     <template id="panel-news"><span class="kicker" data-i18n="news_kicker">XƏBƏRLƏR VƏ FAYDALI MƏLUMAT</span><h2 id="contentModalTitle" data-i18n="news_title">Səyahət gündəliyi</h2><p data-i18n="news_panel_text">Bu prototipdə göstərilən yeniliklər və marşrut elanları nümunə məzmundur; real uçuş bildirişi və ya hava limanı elanı deyil.</p><div class="timeline"><div><i>01</i><span data-i18n="news_flight_title">İstiqamətinizi seçin</span></div><div><i>02</i><span data-i18n="news_airport_title">Aeroportu əvvəlcədən tanıyın</span></div><div><i>03</i><span data-i18n="news_rights_title">Prosedurlar bir yerdə</span></div></div></template>
     <template id="panel-procedures"><span class="kicker" data-i18n="procedure_kicker">SƏYAHƏT ÜZRƏ BƏLƏDÇİ</span><h2 id="contentModalTitle" data-i18n="procedure_title">Vacib prosedurlar bir yerdə</h2><p data-i18n="procedure_intro">Aşağıdakı məlumatlar ümumi bələdçidir. Qaydalar daşıyıcıya, marşruta və qüvvədə olan qanunlara görə dəyişə bilər.</p><div id="modalProcedureList"></div><a class="download-link modal-download" href="#" data-modal-rights-download><span class="pdf-icon">PDF</span><span><b data-i18n="download_rights">Sərnişin hüquqları bələdçisi</b><small data-i18n="download_note">Demo xülasəni PDF kimi endirin</small></span><span class="download-arrow">↓</span></a></template>
-    <template id="panel-academy"><span class="academy-large">✈ <b>AZAL</b><small>AVIATION ACADEMY</small></span><h2 id="contentModalTitle" data-i18n="academy_modal_title">Aviasiya təlimi və karyera</h2><p data-i18n="academy_text">Aviasiya təhsili, hazırlıq və peşəkar inkişaf üzrə kurslar, qəbul tələbləri və tarixlər proqram təminatçısına görə dəyişir. Buradakı “Academy” nişanı nümunədir, rəsmi loqo və ya təlim kataloqu deyil.</p><div class="detail-note"><b data-i18n="academy_note">Rəsmi məlumatı təsdiqləyin</b><p data-i18n="academy_note_text">AZAL və aviasiya akademiyalarının aktual təlim proqramlarını yalnız onların rəsmi kanallarından yoxlayın.</p></div><a class="button button-dark" href="https://www.azal.az/" target="_blank" rel="noopener noreferrer">AZAL ↗</a></template>
+    <template id="panel-academy"><span class="academy-large">✈ <b data-i18n="directory_academy_title">Aviasiya Akademiyası</b><small>AVIATION TRAINING</small></span><h2 id="contentModalTitle" data-i18n="academy_modal_title">Aviasiya təlimi və karyera</h2><p data-i18n="academy_text">Aviasiya təhsili, hazırlıq və peşəkar inkişaf üzrə kurslar, qəbul tələbləri və tarixlər proqram təminatçısına görə dəyişir. Buradakı “Academy” nişanı nümunədir, rəsmi loqo və ya təlim kataloqu deyil.</p><div class="detail-note"><b data-i18n="academy_note">Rəsmi məlumatı təsdiqləyin</b><p data-i18n="academy_note_text">AZAL və aviasiya akademiyalarının aktual təlim proqramlarını yalnız onların rəsmi kanallarından yoxlayın.</p></div><a class="button button-dark" href="https://www.azal.az/" target="_blank" rel="noopener noreferrer">AZAL ↗</a></template>
 
     <script src="script.js"></script>
   </body>
