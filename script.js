@@ -289,6 +289,22 @@ const departInput = flightForm.elements.depart;
 const returnInput = flightForm.elements.return;
 const tripRadios = flightForm.querySelectorAll('[name="trip"]');
 
+const hero = document.querySelector(".hero");
+const heroStage = document.querySelector(".hero-3d-stage");
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.matchMedia("(pointer: fine)").matches) {
+  hero.addEventListener("pointermove", (event) => {
+    const bounds = hero.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    heroStage.style.setProperty("--hero-rx", `${(-y * 2.5).toFixed(2)}deg`);
+    heroStage.style.setProperty("--hero-ry", `${(x * 3.5).toFixed(2)}deg`);
+  });
+  hero.addEventListener("pointerleave", () => {
+    heroStage.style.setProperty("--hero-rx", "0deg");
+    heroStage.style.setProperty("--hero-ry", "0deg");
+  });
+}
+
 menuToggle.addEventListener("click", () => {
   const isOpen = siteMenu.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(isOpen));
