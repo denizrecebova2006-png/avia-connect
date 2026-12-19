@@ -82,7 +82,29 @@ const translations = {
     request_title: "Demo müraciət yaradın", request_disclaimer: "Bu prototip müraciəti heç bir aviaşirkətə və ya hava limanına göndərmir.",
     booking_ref: "Bron nömrəsi (demo)", problem_type: "Problem növü", problem_baggage: "Baqaj", problem_delay: "Gecikmə",
     problem_cancel: "Ləğv", problem_ticket: "Bilet", problem_transfer: "Transfer", details: "Ətraflı məlumat",
-    details_placeholder: "Problemi qısaca təsvir edin", submit_request: "Demo müraciət yarat"
+    details_placeholder: "Problemi qısaca təsvir edin", submit_request: "Demo müraciət yarat",
+    menu: "MENYU", quick_menu: "SÜRƏTLİ KEÇİDLƏR", menu_title: "Səyahət bölmələri",
+    news_kicker: "XƏBƏRLƏR VƏ FAYDALI MƏLUMAT", news_title: "Səyahət gündəliyi", all_news: "Bütün yeniliklər",
+    news_demo_tag: "DEMO ELANI", news_info_tag: "SƏRNİŞİN MƏLUMATI", news_guide_tag: "SƏYAHƏT BƏLƏDÇİSİ",
+    news_flight_title: "İstiqamətinizi seçin", news_flight_text: "Uçuş axtarışında mövcud demo istiqamətlərinə baxın.",
+    news_airport_title: "Aeroportu əvvəlcədən tanıyın", news_airport_text: "Xəritəyə, terminal və xidmət məlumatlarına bir pəncərədən keçin.",
+    news_rights_title: "Prosedurlar bir yerdə", news_rights_text: "Qeydiyyat, baqaj və gecikmə zamanı görüləcək addımları öyrənin.",
+    news_support_title: "Sərnişin dəstəyi", news_support_text: "Nümayiş müraciətinin necə yaradıldığını sınayın.",
+    news_open: "Ətraflı →", news_scroll: "Kartları sürüşdürün", news_panel_text: "Bu prototipdə göstərilən yeniliklər və marşrut elanları nümunə məzmundur; real uçuş bildirişi və ya hava limanı elanı deyil.",
+    directory_kicker: "AVİASİYA VƏ AEROPORT XİDMƏTLƏRİ", directory_title: "Bələdçilər və xidmət təminatçıları",
+    directory_demo: "Nümunə profillər · Rəsmi tərəfdaşlıq bildirişi deyil",
+    directory_azal: "Uçuş, qeydiyyat və baqaj məlumatı üçün daşıyıcının rəsmi kanallarına keçin.",
+    directory_turkish: "Daşıyıcı məlumatı və rəsmi xidmətlər üçün şirkətin öz veb-saytından istifadə edin.",
+    directory_academy_title: "Aviasiya Akademiyası", directory_academy: "Təlim proqramları və qəbul barədə məlumatı rəsmi təhsil kanallarından yoxlayın.",
+    directory_food_title: "Restoranlar və kafelər", directory_food: "Terminaldakı yemək seçimləri, iş saatı və yerləri üzrə ayrıca məlumat pəncərəsini açın.",
+    stat_airports: "demo hava limanı", stat_languages: "dil seçimi", stat_guides: "prosedur bələdçisi",
+    footer_explore: "Kəşf edin", footer_information: "Məlumat", footer_connect: "Əlaqə və əlçatanlıq",
+    footer_social_note: "Sosial keçidlər bu nümayiş prototipində qoşulmayıb.", contrast: "Yüksək kontrast",
+    copyright_note: "Nümayiş prototipi · Rəsmi xidmət deyil", official_azal: "AZAL rəsmi saytı ↗",
+    azal_panel_text: "AZAL müstəqil hava daşıyıcısı kimi öz rəsmi kanallarında cədvəl, tarif, qeydiyyat və baqaj şərtləri barədə məlumat verir. Bu prototip AZAL sistemlərinə qoşulmur və uçuş təklifi yaratmır.",
+    official_check: "Rəsmi məlumat", azal_panel_note: "Bron və uçuş məlumatını yoxlamaq üçün birbaşa aviaşirkətin rəsmi saytına keçin.",
+    turkish_panel_title: "Türk Hava Yolları", turkish_panel_text: "Bu prototipdə Turkish Airlines yalnız aviaşirkət müqayisəsi üçün adlandırılıb. Rəsmi tərəfdaşlıq, canlı cədvəl, qiymət və bron inteqrasiyası nəzərdə tutulmur.",
+    turkish_panel_note: "Rezervasiya və baqaj şərtlərini daşıyıcının rəsmi saytında təsdiqləyin."
   },
   en: {
     nav_flights: "Flights", nav_services: "Services", nav_airport: "Airport", nav_procedures: "Travel guide", nav_training: "Training", nav_about: "About",
@@ -144,7 +166,29 @@ const translations = {
     request_title: "Create a demo request", request_disclaimer: "This prototype will not send your request to any airline or airport.",
     booking_ref: "Booking reference (demo)", problem_type: "Issue type", problem_baggage: "Baggage", problem_delay: "Delay",
     problem_cancel: "Cancellation", problem_ticket: "Ticket", problem_transfer: "Transfer", details: "Details",
-    details_placeholder: "Briefly describe the issue", submit_request: "Create demo request"
+    details_placeholder: "Briefly describe the issue", submit_request: "Create demo request",
+    menu: "MENU", quick_menu: "QUICK LINKS", menu_title: "Travel sections",
+    news_kicker: "NEWS AND USEFUL INFORMATION", news_title: "Travel updates", all_news: "All updates",
+    news_demo_tag: "DEMO NOTICE", news_info_tag: "PASSENGER INFORMATION", news_guide_tag: "TRAVEL GUIDE",
+    news_flight_title: "Choose your destination", news_flight_text: "Explore the sample destinations in flight search.",
+    news_airport_title: "Get to know the airport", news_airport_text: "Open the map, terminal and service information in one place.",
+    news_rights_title: "Procedures in one place", news_rights_text: "Learn what to do for check-in, baggage issues and delays.",
+    news_support_title: "Passenger support", news_support_text: "Try the demonstration request flow.",
+    news_open: "Learn more →", news_scroll: "Scroll the cards", news_panel_text: "Updates and route announcements in this prototype are sample content, not live flight or airport notices.",
+    directory_kicker: "AVIATION AND AIRPORT SERVICES", directory_title: "Guides and service providers",
+    directory_demo: "Sample profiles · No official partnership implied",
+    directory_azal: "Visit the carrier's official channels for flight, check-in and baggage information.",
+    directory_turkish: "Use the airline's own website for carrier information and official services.",
+    directory_academy_title: "Aviation Academy", directory_academy: "Check official education channels for training programmes and admissions.",
+    directory_food_title: "Restaurants and cafés", directory_food: "Open a separate panel for airport dining information and guidance.",
+    stat_airports: "sample airports", stat_languages: "language options", stat_guides: "procedure guides",
+    footer_explore: "Explore", footer_information: "Information", footer_connect: "Contact and accessibility",
+    footer_social_note: "Social links are not connected in this demo prototype.", contrast: "High contrast",
+    copyright_note: "Demo prototype · Not an official service", official_azal: "Official AZAL website ↗",
+    azal_panel_text: "AZAL provides schedules, fares, check-in and baggage information through its official channels. This prototype is not connected to AZAL systems and does not produce flight offers.",
+    official_check: "Official information", azal_panel_note: "Visit the airline's official website to check bookings and flight information.",
+    turkish_panel_title: "Turkish Airlines", turkish_panel_text: "Turkish Airlines is named here only for airline comparison. No official partnership, live schedule, pricing or booking integration is represented.",
+    turkish_panel_note: "Confirm reservations and baggage conditions on the carrier's official website."
   },
   ru: {
     nav_flights: "Рейсы", nav_services: "Услуги", nav_airport: "Аэропорт", nav_procedures: "Памятка", nav_training: "Обучение", nav_about: "О проекте",
@@ -206,7 +250,29 @@ const translations = {
     request_title: "Создать демо-обращение", request_disclaimer: "Прототип не отправит обращение авиакомпании или аэропорту.",
     booking_ref: "Номер бронирования (демо)", problem_type: "Тип проблемы", problem_baggage: "Багаж", problem_delay: "Задержка",
     problem_cancel: "Отмена", problem_ticket: "Билет", problem_transfer: "Трансфер", details: "Подробности",
-    details_placeholder: "Кратко опишите проблему", submit_request: "Создать демо-обращение"
+    details_placeholder: "Кратко опишите проблему", submit_request: "Создать демо-обращение",
+    menu: "МЕНЮ", quick_menu: "БЫСТРЫЕ ССЫЛКИ", menu_title: "Разделы путешествия",
+    news_kicker: "НОВОСТИ И ПОЛЕЗНАЯ ИНФОРМАЦИЯ", news_title: "Новости путешествия", all_news: "Все обновления",
+    news_demo_tag: "ДЕМО-ОБЪЯВЛЕНИЕ", news_info_tag: "ИНФОРМАЦИЯ ПАССАЖИРУ", news_guide_tag: "ПАМЯТКА",
+    news_flight_title: "Выберите направление", news_flight_text: "Посмотрите демо-направления в поиске рейсов.",
+    news_airport_title: "Узнайте об аэропорте заранее", news_airport_text: "Откройте карту, информацию о терминале и услугах.",
+    news_rights_title: "Процедуры в одном месте", news_rights_text: "Узнайте, что делать при регистрации, проблемах с багажом и задержках.",
+    news_support_title: "Помощь пассажирам", news_support_text: "Попробуйте демо-сценарий обращения.",
+    news_open: "Подробнее →", news_scroll: "Листайте карточки", news_panel_text: "Обновления и объявления о маршрутах в прототипе являются примерами, а не актуальными сообщениями.",
+    directory_kicker: "АВИАЦИЯ И УСЛУГИ АЭРОПОРТА", directory_title: "Справочники и поставщики услуг",
+    directory_demo: "Демонстрационные профили · Партнёрство не заявляется",
+    directory_azal: "На официальных каналах перевозчика смотрите рейсы, регистрацию и правила багажа.",
+    directory_turkish: "Используйте сайт авиакомпании для официальной информации и услуг.",
+    directory_academy_title: "Авиационная академия", directory_academy: "Уточняйте программы обучения и поступление в официальных источниках.",
+    directory_food_title: "Рестораны и кафе", directory_food: "Откройте отдельное окно с информацией о питании в аэропорту.",
+    stat_airports: "демо-аэропортов", stat_languages: "языка интерфейса", stat_guides: "памяток о процедурах",
+    footer_explore: "Разделы", footer_information: "Информация", footer_connect: "Связь и доступность",
+    footer_social_note: "Социальные ссылки не подключены в этом демо-прототипе.", contrast: "Высокая контрастность",
+    copyright_note: "Демо-прототип · Неофициальный сервис", official_azal: "Официальный сайт AZAL ↗",
+    azal_panel_text: "AZAL публикует расписание, тарифы, правила регистрации и багажа в официальных каналах. Прототип не подключён к системам AZAL и не формирует предложения на рейсы.",
+    official_check: "Официальная информация", azal_panel_note: "Для проверки бронирования и рейсов перейдите на официальный сайт авиакомпании.",
+    turkish_panel_title: "Turkish Airlines", turkish_panel_text: "Turkish Airlines упоминается только для сравнения перевозчиков. Официальное партнёрство, актуальное расписание, цены или бронирование не представлены.",
+    turkish_panel_note: "Проверяйте бронирование и правила багажа на официальном сайте перевозчика."
   }
 };
 
@@ -214,6 +280,7 @@ const langSelect = document.querySelector(".language");
 const langButton = document.querySelector(".language-current");
 const nav = document.querySelector(".nav");
 const menuToggle = document.querySelector(".menu-toggle");
+const siteMenu = document.querySelector("#siteMenu");
 const supportModal = document.querySelector("#supportModal");
 const contentModal = document.querySelector("#contentModal");
 const toast = document.querySelector(".toast");
@@ -223,14 +290,22 @@ const returnInput = flightForm.elements.return;
 const tripRadios = flightForm.querySelectorAll('[name="trip"]');
 
 menuToggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("open");
+  const isOpen = siteMenu.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(isOpen));
+  siteMenu.setAttribute("aria-hidden", String(!isOpen));
 });
+function closeSiteMenu() {
+  siteMenu.classList.remove("open");
+  siteMenu.setAttribute("aria-hidden", "true");
+  menuToggle.setAttribute("aria-expanded", "false");
+}
 nav.querySelectorAll("a, button").forEach((item) => {
   item.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
+    closeSiteMenu();
   });
+});
+siteMenu.addEventListener("click", (event) => {
+  if (event.target.closest("button")) closeSiteMenu();
 });
 
 function currentLanguage() {
@@ -423,10 +498,19 @@ function openPanel(name) {
   if (!template) return;
   const content = document.querySelector("#modalContent");
   content.replaceChildren(template.content.cloneNode(true));
+  if (name === "procedures") {
+    const listPlaceholder = content.querySelector("#modalProcedureList");
+    const procedureList = document.querySelector(".procedure-list").cloneNode(true);
+    procedureList.classList.add("modal-procedure-list");
+    procedureList.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+    listPlaceholder.replaceWith(procedureList);
+    content.querySelector("[data-modal-rights-download]").addEventListener("click", downloadRights);
+  }
   contentModal.dataset.panel = name;
   content.querySelectorAll("[data-i18n]").forEach((element) => translateElement(element, currentLanguage()));
   contentModal.classList.add("open");
   contentModal.setAttribute("aria-hidden", "false");
+  closeSiteMenu();
   wirePanelButtons(content);
   contentModal.querySelector(".modal-close").focus();
 }
@@ -450,6 +534,7 @@ document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(closeModal);
+  if (event.key === "Escape") closeSiteMenu();
 });
 
 document.querySelector("#supportForm").addEventListener("submit", (event) => {
@@ -462,6 +547,32 @@ document.querySelector("#supportForm").addEventListener("submit", (event) => {
     : lang === "ru" ? "Демо-обращение создано. Данные не отправлялись авиакомпании."
       : "Demo müraciət yaradıldı. Heç bir aviaşirkətə göndərilmədi.");
 });
+
+document.querySelectorAll("[data-news-scroll]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const track = document.querySelector(".news-track");
+    const card = track.querySelector(".news-card");
+    const distance = card.getBoundingClientRect().width + 13;
+    track.scrollBy({ left: Number(button.dataset.newsScroll) * distance, behavior: "smooth" });
+  });
+});
+
+document.querySelectorAll("[data-demo-social]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const lang = currentLanguage();
+    showToast(lang === "en" ? "Social media links will be added in a later version."
+      : lang === "ru" ? "Ссылки на соцсети появятся в следующей версии."
+        : "Sosial şəbəkə keçidləri sonrakı mərhələdə əlavə olunacaq.");
+  });
+});
+
+const contrastToggle = document.querySelector("#contrastToggle");
+contrastToggle.addEventListener("click", () => {
+  const enabled = document.body.classList.toggle("high-contrast");
+  contrastToggle.setAttribute("aria-pressed", String(enabled));
+});
+
+document.querySelector("#copyrightYear").textContent = String(new Date().getFullYear());
 
 const transliteration = {
   ə: "e", Ə: "E", ı: "i", İ: "I", ö: "o", Ö: "O", ü: "u", Ü: "U",
@@ -528,7 +639,7 @@ function makePdf(lines) {
   return new Blob([document], { type: "application/pdf" });
 }
 
-document.querySelector("#downloadRights").addEventListener("click", (event) => {
+function downloadRights(event) {
   event.preventDefault();
   const lang = currentLanguage();
   const pdfLines = lang === "en" ? [
@@ -602,4 +713,6 @@ document.querySelector("#downloadRights").addEventListener("click", (event) => {
   link.download = `avia-connect-passenger-rights-${lang}.pdf`;
   link.click();
   URL.revokeObjectURL(url);
-});
+}
+
+document.querySelector("#downloadRights").addEventListener("click", downloadRights);
